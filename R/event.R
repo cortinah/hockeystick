@@ -322,7 +322,7 @@ library(dplyr)
 library(ggplot2)
 library(hockeystick)
 
-d <- get_dailytempcop(use_cache = FALSE, write_cache = TRUE)
+d <- get_dailytemp(use_cache = FALSE, write_cache = TRUE)
 tail(d,5)
 options(pillar.sigfig = 3)
 d |> group_by(year) |> summarize(ytd=mean(temp_anom)) |> slice_max(n=5, order_by=ytd)
@@ -355,8 +355,8 @@ extra$temp <- extra$temp_anom + extra$`1991-2020 mean`
 
 f <- bind_rows(d,extra)
 
-# 2024 cop offset: 1.28-0.719
-# 2024 goddard offset 1.28-1.02
+# 2024 cop offset: 1.28-0.719 = 0.561
+# 2024 goddard offset 1.28-1.02 = 0.26
 f |> group_by(year) |> summarize(ytd=mean(temp_anom)) |> slice_max(n=10, order_by=ytd)
 f |> group_by(year) |> summarize(ytd=mean(temp_anom)+0.26) |> slice_max(n=10, order_by=ytd)
 f |> group_by(year) |> summarize(ytd=mean(temp)) |> slice_max(n=10, order_by=ytd) |> pull(ytd, name=year) |> rev() |> diff()
