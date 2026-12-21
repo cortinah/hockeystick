@@ -10,9 +10,9 @@ Mauna Loa Laboratory <https://gml.noaa.gov/ccgg/trends/data.html>,
 Global Carbon Project
 <https://www.globalcarbonproject.org/carbonbudget/>, NASA GISTEMP
 <https://data.giss.nasa.gov/gistemp/>, National Snow and Sea Ice Data
-Center <https://nsidc.org/home>, CSIRO
-<https://research.csiro.au/slrwavescoast/sea-level/measurements-and-data/sea-level-data/>,
-NOAA Laboratory for Satellite Altimetry
+Center <https://nsidc.org/>, CSIRO
+[doi:10.1007/s10712-011-9119-1](https://doi.org/10.1007/s10712-011-9119-1)
+, NOAA Laboratory for Satellite Altimetry
 <https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/> and HURDAT
 Atlantic Hurricane Database
 <https://www.aoml.noaa.gov/hrd/hurdat/Data_Storm.html>, Vostok Paleo

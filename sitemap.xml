@@ -36,11 +36,13 @@
 <url><loc>/reference/plot_carbontemp.html</loc></url>
 <url><loc>/reference/plot_cmip6.html</loc></url>
 <url><loc>/reference/plot_cmip6_anom.html</loc></url>
+<url><loc>/reference/plot_dailyanom.html</loc></url>
 <url><loc>/reference/plot_dailytemp.html</loc></url>
 <url><loc>/reference/plot_emissions.html</loc></url>
 <url><loc>/reference/plot_emissions_with_land.html</loc></url>
 <url><loc>/reference/plot_fires_area.html</loc></url>
 <url><loc>/reference/plot_fires_emissions.html</loc></url>
+<url><loc>/reference/plot_hockeystick.html</loc></url>
 <url><loc>/reference/plot_hurricane_nrg.html</loc></url>
 <url><loc>/reference/plot_hurricanes.html</loc></url>
 <url><loc>/reference/plot_icecurves.html</loc></url>

@@ -2,7 +2,7 @@
 
 Retrieves Global Carbon Project (GCP) annual global carbon dioxide
 emissions since 1750 from Our World In Data repository
-<https://github.com/owid/co2-data>
+<https://ourworldindata.org/datasets/emissions/owid-co2>
 
 ## Usage
 
@@ -64,7 +64,7 @@ hockeystick_cache_details()
 #> 
 #>   file: /cmip6_bioc1_MPI-ESM1-2-HR_ssp585_2081-2100.rds
 #>   size: 105.8 kB
-#>   date: 2026-08-28 11:57:51.051818
+#>   date: 2026-12-21 19:36:14.237498
 #> 
 #
 # Plot output using package's built-in ggplot2 settings

@@ -103,8 +103,6 @@ gmsl <- get_sealevel()
 plot_sealevel(gmsl)
 ```
 
-![](usinghockeystick_files/figure-html/sealevel-1.svg)
-
 ### Retrieve July annual Arctic Sea Ice Index and plot:
 
 ``` r
@@ -112,6 +110,8 @@ plot_sealevel(gmsl)
 seaice <- get_seaice()
 plot_seaice(seaice)
 ```
+
+![](usinghockeystick_files/figure-html/ice-1.svg)
 
 [`get_seaice()`](../reference/get_seaice.md) arguments can be modified
 to download Antarctic sea ice, and allow any month.
@@ -123,6 +123,8 @@ You can also visualize sea ice by month and year:
 arcticice <- get_icecurves()
 plot_icecurves(arcticice)
 ```
+
+![](usinghockeystick_files/figure-html/ice2-1.svg)
 
 ### Retrieve NOAA HURDAT2 hurricane data and plot:
 

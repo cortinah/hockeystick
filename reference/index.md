@@ -57,6 +57,8 @@
   data
 - [`plot_cmip6_anom()`](plot_cmip6_anom.md) : Download and plot
   essential climate data
+- [`plot_dailyanom()`](plot_dailyanom.md) : Download and plot essential
+  climate data
 - [`plot_dailytemp()`](plot_dailytemp.md) : Download and plot essential
   climate data
 - [`plot_emissions()`](plot_emissions.md) : Download and plot essential
@@ -67,6 +69,8 @@
   essential climate data
 - [`plot_fires_emissions()`](plot_fires_emissions.md) : Download and
   plot essential climate data
+- [`plot_hockeystick()`](plot_hockeystick.md) : Download and plot
+  essential climate data
 - [`plot_hurricane_nrg()`](plot_hurricane_nrg.md) : Download and plot
   essential climate data
 - [`plot_hurricanes()`](plot_hurricanes.md) : Download and plot
