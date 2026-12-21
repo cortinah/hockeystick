@@ -1,7 +1,7 @@
 #' Download and plot essential climate data
 #'
 #' Retrieves Global Carbon Project (GCP) annual global carbon dioxide emissions since 1750 from Our World In Data repository
-#' \url{https://github.com/owid/co2-data}
+#' \url{https://ourworldindata.org/datasets/emissions/owid-co2}
 #'
 #' @name get_emissions
 #' @param use_cache (boolean) Return cached data if available, defaults to TRUE. Use FALSE to fetch updated data.
@@ -45,7 +45,7 @@ if (use_cache & !write_cache) {
   if (file.exists(file.path(hs_path,'emissions.rds'))) return(invisible(readRDS((file.path(hs_path,'emissions.rds')))))
   }
 
-file_url <- 'https://github.com/owid/co2-data/raw/master/owid-co2-data.csv'
+file_url <- 'https://catalog.ourworldindata.org/emissions/owid_co2/owid_co2.csv'
 connected <- .isConnected(file_url)
 if (!connected) {message("Retrieving remote data requires connectivity to source."); return(invisible(NULL))}
 
@@ -125,7 +125,7 @@ plot_emissions <- function(dataset = get_emissions(),
 plot <- ggplot(dataset, aes(x=year, y=get(field))) +geom_line(linewidth=1, color='firebrick1') + theme_bw(base_size=12) +
   scale_x_continuous(n.breaks = 10, minor_breaks = NULL) + scale_y_continuous(limits = c(0, max(dataset[, field])), n.breaks = 6)  +
   labs(title =  title_expression, subtitle=dataset$country[1], x=NULL,
-    y = yaxis_expression, caption='Source: Global Carbon Project and Our World In Data.\nhttps://github.com/owid/co2-data')
+    y = yaxis_expression, caption='Source: Global Carbon Project and Our World In Data.\nhttps://ourworldindata.org/datasets/emissions/owid-co2')
 
 if (annot) {
 
@@ -207,7 +207,7 @@ plot_emissions_with_land <- function(dataset = get_emissions(),
     scale_x_continuous(n.breaks = 10, minor_breaks = NULL) + theme(legend.position=c(0.18, 0.85), legend.title = element_blank()) +
     scale_y_continuous(limits = c( min(0, 1.2*min(dataset[, "co2"])) , 1.2*maxcombo ), n.breaks = 6) +
     scale_fill_manual(labels=c('Fossil Combustion', 'Land Use Change'), values=c("firebrick1","burlywood4")) +
-    labs(title =  title_expression, subtitle=dataset$country[1], x=NULL, y = yaxis_expression, caption='Source: Global Carbon Project and Our World In Data.\nhttps://github.com/owid/co2-data')
+    labs(title =  title_expression, subtitle=dataset$country[1], x=NULL, y = yaxis_expression, caption='Source: Global Carbon Project and Our World In Data.\nhttps://ourworldindata.org/datasets/emissions/owid-co2')
 
   if (annot) {
 

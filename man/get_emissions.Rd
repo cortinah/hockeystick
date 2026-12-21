@@ -16,7 +16,7 @@ Invisibly returns a tibble with annual carbon dioxide emissions
 }
 \description{
 Retrieves Global Carbon Project (GCP) annual global carbon dioxide emissions since 1750 from Our World In Data repository
-\url{https://github.com/owid/co2-data}
+\url{https://ourworldindata.org/datasets/emissions/owid-co2}
 }
 \details{
 \code{get_emissions} invisibly returns a tibble with GCP's annual carbon dioxide emissions from fossil fuels in aggregate and for every nation.
