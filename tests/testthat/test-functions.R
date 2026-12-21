@@ -308,3 +308,201 @@ test_that("merge_carbontemp returns NULL when either input is NULL", {
   expect_null(merge_carbontemp(carbon = NULL,          temp = temp_fixture))
   expect_null(merge_carbontemp(carbon = carbon_fixture, temp = NULL))
 })
+
+# ---------------------------------------------------------------------------
+# plot_hockeystick — spliced PAGES2k + NASA record
+# ---------------------------------------------------------------------------
+
+# Long format returned by get_temp2k: one row per year per measure.
+temp2k_fixture <- tibble::tibble(
+  year    = c(1L, 1000L, 1849L, 1850L, 1900L, 2017L),
+  measure = c(rep("ensemble_median", 3L), rep("instrumental", 3L)),
+  value   = c(-0.30, -0.40, -0.20, 0.10, 0.15, 0.30)
+)
+
+# get_temp format. Years must span the baseline window and extend past 2017 so
+# the NASA branch of the splice is non-empty.
+temp_hockey_fixture <- tibble::tibble(
+  Year = as.Date(c("1965-12-31", "1975-12-31", "1985-12-31", "2020-12-31", "2021-12-31")),
+  `J-D` = c(0.10, 0.15, 0.20, 1.10, 1.15),
+  `D-N` = c(0.10, 0.15, 0.20, 1.10, 1.15)
+)
+
+test_that("plot_hockeystick returns a ggplot", {
+  p <- plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture, print = FALSE)
+  expect_true(inherits(p, "ggplot"))
+})
+
+test_that("plot_hockeystick no_legend defaults to FALSE", {
+  expect_false(formals(plot_hockeystick)$no_legend)
+})
+
+test_that("plot_hockeystick color-codes sources by default", {
+  p <- plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture, print = FALSE)
+
+  expect_true("colour" %in% names(p$mapping))
+  expect_false(is.null(p$scales$get_scales("colour")))
+  expect_equal(p$theme$legend.position, "top")
+
+  d <- ggplot2::ggplot_build(p)$data[[1]]
+  expect_equal(length(unique(d$group)), 3)
+})
+
+test_that("plot_hockeystick no_legend draws a single black line with no legend", {
+  p <- plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture,
+                        no_legend = TRUE, print = FALSE)
+
+  expect_false("colour" %in% names(p$mapping))
+  expect_null(p$scales$get_scales("colour"))
+  expect_equal(p$theme$legend.position, "none")
+
+  d <- ggplot2::ggplot_build(p)$data[[1]]
+  expect_length(unique(d$group), 1)
+  expect_true(all(d$colour == "black"))
+
+  # No key is laid out in the rendered figure
+  g <- ggplot2::ggplotGrob(p)
+  expect_false(any(grepl("key", g$layout$name)))
+})
+
+test_that("plot_hockeystick no_legend plots the same data as the default", {
+  pd <- plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture, print = FALSE)
+  pn <- plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture,
+                         no_legend = TRUE, print = FALSE)
+
+  dd <- ggplot2::ggplot_build(pd)$data[[1]]
+  dn <- ggplot2::ggplot_build(pn)$data[[1]]
+
+  # Grouped geoms emit rows group-by-group, so compare after sorting by year
+  expect_equal(dd$x[order(dd$x)], dn$x[order(dn$x)])
+  expect_equal(dd$y[order(dd$x)], dn$y[order(dn$x)])
+})
+
+test_that("plot_hockeystick returns NULL invisibly when passed NULL", {
+  expect_null(plot_hockeystick(dataset = NULL, temp = temp_hockey_fixture, print = FALSE))
+  expect_null(plot_hockeystick(dataset = temp2k_fixture, temp = NULL, print = FALSE))
+})
+
+test_that("plot_hockeystick returns NULL when the baseline period has no data", {
+  expect_message(
+    expect_null(plot_hockeystick(dataset = temp2k_fixture, temp = temp_hockey_fixture,
+                                 baseline = c(1850, 1860), print = FALSE)),
+    "baseline offset"
+  )
+})
+
+# ---------------------------------------------------------------------------
+# plot_dailyanom — daily temperature anomaly
+# ---------------------------------------------------------------------------
+
+# Mirrors the layout returned by get_dailytempcop(): the 5th column holds the
+# historic day-of-year mean, which plot_dailyanom renames to mean_temp.
+# Temps are built as mean + offset so temp_anom is exactly the per-year offset.
+daily_fixture <- {
+  days  <- 1:10L
+  years <- c(2018L, 2019L, 2020L)
+  mean_daily <- seq(10, 19, length.out = length(days))
+  offsets <- c(-0.2, 0.1, 0.4)
+
+  df <- expand.grid(day_of_year = days, year = years)
+  df <- df[order(df$year, df$day_of_year), ]
+  m <- mean_daily[match(df$day_of_year, days)]
+  o <- offsets[match(df$year, years)]
+
+  out <- tibble::tibble(
+    year            = df$year,
+    day_of_year     = df$day_of_year,
+    date            = as.Date(sprintf('%d-01-%02d', df$year, df$day_of_year)),
+    temp            = m + o,
+    `1991-2020 mean` = m,
+    temp_anom       = o,
+    dummy_date      = as.Date(sprintf('1925-01-%02d', df$day_of_year))
+  )
+  attr(out, "hs_daily_region") <- 'W'
+  out
+}
+
+test_that("plot_dailyanom returns a ggplot", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020, print = FALSE)
+  expect_true(inherits(p, "ggplot"))
+})
+
+test_that("plot_dailyanom has no anomaly argument", {
+  expect_false("anomaly" %in% names(formals(plot_dailyanom)))
+})
+
+test_that("plot_dailyanom plots the anomaly rather than the temperature", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020, print = FALSE)
+  d <- ggplot2::ggplot_build(p)$data[[1]]
+
+  expect_equal(sort(d$y), sort(daily_fixture$temp_anom))
+  # Absolute temperatures are an order of magnitude larger and must not appear
+  expect_false(isTRUE(all.equal(sort(d$y), sort(daily_fixture$temp))))
+})
+
+test_that("plot_dailyanom draws the historic mean as a flat line at zero", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020, print = FALSE)
+  b <- ggplot2::ggplot_build(p)
+
+  expect_true(inherits(p$layers[[2]]$geom, "GeomLine"))
+  expect_true(all(b$data[[2]]$y == 0))
+  # The mean stays in the legend, so its period is still named
+  expect_true("1991-2020 mean" %in% p$scales$get_scales("colour")$labels)
+})
+
+test_that("plot_dailyanom maxtemp shades deviation from historic max on the anomaly scale", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020, maxtemp = TRUE, print = FALSE)
+
+  expect_true(inherits(p$layers[[4]]$geom, "GeomRect"))
+  expect_match(p$labels$subtitle, "deviation from historic max")
+
+  r <- ggplot2::ggplot_build(p)$data[[4]]
+  expect_equal(nrow(r), sum(daily_fixture$year == 2020))
+  # Bounds are anomalies, not absolute temperatures: ymin is max offset over
+  # the other years (0.1) and ymax this year's offset (0.4). Derived by
+  # subtracting absolute temps, so allow for floating point drift.
+  expect_true(all(abs(r$ymin - 0.1) < 1e-6))
+  expect_true(all(abs(r$ymax - 0.4) < 1e-6))
+})
+
+test_that("plot_dailyanom labels use a plotmath degree sign", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020, print = FALSE)
+
+  # Labels are plotmath expressions rather than literal strings, keeping the
+  # source ASCII-only. Assert the symbol is `degree`, which distinguishes a
+  # correct label from one whose \U escape decoded to some other codepoint.
+  expect_true(inherits(p$labels$y, "expression"))
+  expect_true("degree" %in% all.names(p$labels$y))
+
+  pm <- plot_dailyanom(daily_fixture, current_year = 2020, maxtemp = TRUE, print = FALSE)
+  fill_name <- pm$scales$get_scales("fill")$name
+  expect_true(inherits(fill_name, "expression"))
+  expect_true("degree" %in% all.names(fill_name))
+})
+
+test_that("plot_dailyanom titles follow the dataset region", {
+  air <- plot_dailyanom(daily_fixture, current_year = 2020, print = FALSE)
+  expect_equal(air$labels$title, "World Daily Air Temperature Anomaly")
+  expect_match(air$labels$subtitle, "since 1940")
+
+  sea <- daily_fixture
+  attr(sea, "hs_daily_region") <- 'WS'
+  p <- plot_dailyanom(sea, current_year = 2020, print = FALSE)
+  expect_equal(p$labels$title, "World (60S-60N) Daily Sea Surface Temperature Anomaly")
+  expect_match(p$labels$subtitle, "since 1982")
+})
+
+test_that("plot_dailyanom honours a custom title", {
+  p <- plot_dailyanom(daily_fixture, current_year = 2020,
+                      title_lab = "Record Warmth", print = FALSE)
+  expect_equal(p$labels$title, "Record Warmth")
+})
+
+test_that("plot_dailyanom returns NULL invisibly when passed NULL", {
+  expect_null(plot_dailyanom(NULL, print = FALSE))
+})
+
+test_that("plot_dailyanom builds when current_year is absent from the data", {
+  p <- plot_dailyanom(daily_fixture, current_year = 1900, print = FALSE)
+  expect_true(inherits(p, "ggplot"))
+})

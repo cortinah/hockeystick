@@ -11,7 +11,6 @@ CDIAC
 CLI
 CMD
 CMIP
-CMIP6
 CSIRO
 Centre
 ClimateReanalyzer
@@ -99,14 +98,13 @@ bioc
 bioclimatic
 carbontemp
 climatereanalyzer
-cmip
+dailyanom
 dailytemp
 deprecations
 dev
 doi
 dominicroye
 downscaled
-edX
 et
 ggplot
 github

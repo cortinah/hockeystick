@@ -1,5 +1,5 @@
 ## Test environments:
-* local macOS install, R 4.6.1
+* local macOS install, R 4.6.2
 * GitHub Actions: ubuntu-latest (oldrel-1, release, and devel), macOS-latest (release), windows-latest (release) 
 
 ## Internet connectivity checks

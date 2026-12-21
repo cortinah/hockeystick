@@ -22,10 +22,8 @@ through 2100, atmospheric CO<sub>2</sub> and CH<sub>4</sub>, carbon
 emissions, instrumental, reconstructed, and paleo ice-core temperature
 records, sea levels, hurricanes, and Arctic/Antarctic sea-ice.
 
-The choice of data was originally based on [Professor Stefan
-Rahmstorf’s](http://www.pik-potsdam.de/~stefan/) presentation on [The 5
-Most Important Data Sets of Climate
-Science](http://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I
+The choice of data was originally based on Professor Stefan Rahmstorf’s
+presentation on The 5 Most Important Data Sets of Climate Science. I
 came across this on a post on the [Open Mind
 blog](https://tamino.wordpress.com/2018/11/01/the-5-most-important-data-sets-of-climate-science/).
 I wrote my own
@@ -41,7 +39,11 @@ temperature chart.
 blog by Joseph Rickert as one of the “Top 40” new packages on CRAN in
 February 2021.
 
-**New in version 1.0.0:** Retrieve and plot global maps of future cmip6
+**New in version 1.1.0:** Plot the [hockeystick
+graph](https://en.wikipedia.org/wiki/Hockey_stick_graph_(global_temperature))
+with `plot_hockeystick()`.
+
+New in version 1.0.0: Retrieve and plot global maps of future CMIP6
 projections from WorldClim.
 
 New in version 0.9.0: Global wildfire area burnt and emissions data from
@@ -163,8 +165,6 @@ gmsl <- get_sealevel()
 plot_sealevel(gmsl)
 ```
 
-<img src="man/figures/README-sl-1.png" alt="" width="60%" />
-
 Retrieve July annual Arctic Sea Ice Index and plot:
 
 ``` r
@@ -186,30 +186,22 @@ plot_icecurves(arcticice)
 
 <img src="man/figures/README-icecurves-1.png" alt="" width="60%" />
 
-Retrieve Common Era temperature reconstruction and plot it with
-instrumental record:
+*Hockeystick* graph: Common Era temperature reconstruction and
+up-to-date instrumental record:
 
 ``` r
-anomaly2k <- get_temp2k()
-plot_temp2k(anomaly2k)
+plot_hockeystick()
 ```
 
-<img src="man/figures/README-2ktemp-1.png" alt="" width="60%" />
+<img src="man/figures/README-2ktemp-1.png" alt="" width="60%" height="70%" />
 
 Retrieve NOAA HURDAT2 hurricane data and plot:
 
 ``` r
 hurricanes <- get_hurricanes()
 plot_hurricanes(hurricanes)
-```
-
-<img src="man/figures/README-hurricanes-1.png" alt="" width="60%" />
-
-``` r
 plot_hurricane_nrg(hurricanes)
 ```
-
-<img src="man/figures/README-hurricanes-2.png" alt="" width="60%" />
 
 Retrieve GWIS wildfire data and plot:
 
@@ -266,8 +258,6 @@ Users may also cache data by default by adding
 climate_grid()
 ```
 
-<img src="man/figures/README-grid-1.png" alt="" width="80%" />
-
 ## Acknowledgments
 
 - Carbon Dioxide concentrations: Dr. Pieter Tans, NOAA/GML
@@ -284,10 +274,9 @@ climate_grid()
 - Sea level data: [NOAA Laboratory for Satellite Altimetry
   (sat)](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/) and
   [Commonwealth Scientific and Industrial Research Organisation (tide
-  gauges)](https://research.csiro.au/slrwavescoast/sea-level/measurements-and-data/sea-level-data/)
-- Sea Ice Index: [National Snow & Ice Data
-  Center](https://nsidc.org/home). Data Archive:
-  <https://nsidc.org/data/explore-data>
+  gauges)](https://doi.org/10.1007/s10712-011-9119-1)
+- Sea Ice Index: [National Snow & Ice Data Center](https://nsidc.org).
+  Data Archive: <https://nsidc.org/data/explore-data>
 - Vostok carbon dioxide and temperature data:
   <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009>
   <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009>
@@ -326,7 +315,6 @@ climate_grid()
   making it easily available to the community.
 - Here are some online resources I have found very helpful to learn more
   about climate science:
-- MIT edX Global Warming Science.
-  <https://www.edx.org/learn/global-warming/massachusetts-institute-of-technology-global-warming-science>
+- MIT Climate Primer. <https://climate.mit.edu/primer>
 - SDG Academy: Climate Change: The Science and Global Impact.
   <https://sdgacademy.org/course/climate-change-the-science-and-global-impact/>

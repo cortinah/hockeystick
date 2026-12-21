@@ -55,7 +55,14 @@ dl <- tempfile()
 status <- tryCatch(suppressWarnings(download.file(file_url, dl)), error = function(e) 1L)
 if (status!=0L) {message("Unable to access remote resource."); return(invisible(NULL))}
 
-maunaloa <- suppressMessages( read_csv(dl, col_names = FALSE, skip = 41) )
+# Read only valid lines starting with years, in case file format changes
+dl_lines <- readLines(dl, warn = FALSE)
+data_lines <- grep("^[[:space:]]*[0-9]{4}[[:space:]]*,", dl_lines, value = TRUE)
+raw <- readr::read_csv(I(data_lines), col_names = FALSE,
+                       col_types = readr::cols(.default = readr::col_character()),
+                       show_col_types = FALSE)
+is_numeric_row <- Reduce(`&`, lapply(raw, function(x) !is.na(suppressWarnings(as.numeric(x)))))
+maunaloa <- readr::type_convert(raw[is_numeric_row, ], col_types = readr::cols(.default = readr::col_double()))
 colnames(maunaloa) <- c('year', 'month', 'date', 'average', 'trend', 'ndays','stdev','unc')
 maunaloa$date <- ceiling_date(ymd(paste(maunaloa$year, maunaloa$month, '01',sep='-')), unit='month')-1
 
