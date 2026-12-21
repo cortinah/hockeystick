@@ -16,7 +16,6 @@ Centre
 ClimateReanalyzer
 Climatol
 Cowtan
-dailyanom
 Delaygue
 Dlugokencky
 ECMWF
@@ -99,7 +98,7 @@ bioc
 bioclimatic
 carbontemp
 climatereanalyzer
-cmip
+dailyanom
 dailytemp
 deprecations
 dev

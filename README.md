@@ -95,8 +95,6 @@ proj <- get_cmip6()
 plot_cmip6(proj)
 ```
 
-<img src="man/figures/README-cmip6-1.png" alt="" width="62%" />
-
 Retrieve 2081-2100 precipation anomaly and map:
 
 ``` r
@@ -167,8 +165,6 @@ gmsl <- get_sealevel()
 plot_sealevel(gmsl)
 ```
 
-<img src="man/figures/README-sl-1.png" alt="" width="60%" />
-
 Retrieve July annual Arctic Sea Ice Index and plot:
 
 ``` r
@@ -204,15 +200,8 @@ Retrieve NOAA HURDAT2 hurricane data and plot:
 ``` r
 hurricanes <- get_hurricanes()
 plot_hurricanes(hurricanes)
-```
-
-<img src="man/figures/README-hurricanes-1.png" alt="" width="60%" />
-
-``` r
 plot_hurricane_nrg(hurricanes)
 ```
-
-<img src="man/figures/README-hurricanes-2.png" alt="" width="60%" />
 
 Retrieve GWIS wildfire data and plot:
 
@@ -268,8 +257,6 @@ Users may also cache data by default by adding
 ``` r
 climate_grid()
 ```
-
-<img src="man/figures/README-grid-1.png" alt="" width="80%" />
 
 ## Acknowledgments
 
