@@ -29,7 +29,7 @@ knitr::opts_chunk$set(
 
 The goal of `hockeystick` is to make essential Global Heating datasets easily available in R to non-climate experts. `hockeystick` users can download the latest raw data from authoritative sources as well as view it via pre-defined ggplot2 charts. Datasets include climate projects through 2100, atmospheric CO<sub>2</sub> and CH<sub>4</sub>, carbon emissions, instrumental, reconstructed, and paleo ice-core temperature records, sea levels, hurricanes, and Arctic/Antarctic sea-ice.
 
-The choice of data was originally based on [Professor Stefan Rahmstorf's](http://www.pik-potsdam.de/~stefan/) presentation on [The 5 Most Important Data Sets of Climate Science](http://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I came across this on a post on the [Open Mind blog](https://tamino.wordpress.com/2018/11/01/the-5-most-important-data-sets-of-climate-science/). I wrote my own [post](https://rethinking.rbind.io/2018/11/16/the-top-five-climate-charts-using-ggplot2/) on obtaining and visualizing this data (now out of date), which is the basis for this package. Additional datasets and visualizations have been added over The name of the package stems from the well known [hockeystick](https://en.wikipedia.org/wiki/Hockey_stick_graph) temperature chart.
+The choice of data was originally based on [Professor Stefan Rahmstorf's](https://www.pik-potsdam.de/~stefan/) presentation on [The 5 Most Important Data Sets of Climate Science](https://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I came across this on a post on the [Open Mind blog](https://tamino.wordpress.com/2018/11/01/the-5-most-important-data-sets-of-climate-science/). I wrote my own [post](https://rethinking.rbind.io/2018/11/16/the-top-five-climate-charts-using-ggplot2/) on obtaining and visualizing this data (now out of date), which is the basis for this package. Additional datasets and visualizations have been added over The name of the package stems from the well known [hockeystick](https://en.wikipedia.org/wiki/Hockey_stick_graph) temperature chart.
 
 `hockeystick` was highlighted on the RStudio [RViews](https://rviews.rstudio.com/2021/03/19/february-2021-top-40-new-cran-packages/) blog by Joseph Rickert as one of the "Top 40" new packages on CRAN in February 2021.
 
@@ -198,7 +198,7 @@ climate_grid()
 - Global temperature anomaly: *GISS Surface Temperature Analysis (GISTEMP), version 4.* GISTEMP Team, 2020: NASA Goddard Institute for Space Studies. <https://data.giss.nasa.gov/gistemp/>
 - Warming Stripes design from Ed Hawkins' Climate Lab. <https://www.climate-lab-book.ac.uk/2018/warming-stripes/>. In addition grateful to Dr. Dominic Royé for posting his approach to plotting them using ggplot2, which `warming_stripes()` is based on. <https://dominicroye.github.io/blog/how-to-create-warming-stripes-in-r/>
 - Sea level data: [NOAA Laboratory for Satellite Altimetry (sat)](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/) and [Commonwealth Scientific and Industrial Research Organisation (tide gauges)](https://doi.org/10.1007/s10712-011-9119-1)
-- Sea Ice Index: [National Snow & Ice Data Center](https://nsidc.org/home). Data Archive: <https://nsidc.org/data/explore-data>
+- Sea Ice Index: [National Snow & Ice Data Center](https://nsidc.org). Data Archive: <https://nsidc.org/data/explore-data>
 - Vostok carbon dioxide and temperature data: <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009> <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009>
 - Common Era reconstructed temperature data: [PAGES2k Consortium and NOAA](https://www.ncei.noaa.gov/access/paleo-search/study/26872)).
 - Hurricanes: National Oceanic and Atmospheric Administration HURDAT Atlantic Hurricane Database [Re-analysis Project](https://www.aoml.noaa.gov/hrd/hurdat/Data_Storm.html), particularly Dr. Chris Landsea.
@@ -214,5 +214,5 @@ climate_grid()
 
 - All data is compiled to the best of my ability from reliable and peer-reviewed sources. Please open an issue if you are aware of enhanced or additional data that may be added to the package. Building `hockeystick` is driven by my interest in tracking climate data and making it easily available to the community.
 - Here are some online resources I have found very helpful to learn more about climate science:
-- MIT edX Global Warming Science. <https://www.edx.org/learn/global-warming/massachusetts-institute-of-technology-global-warming-science>
+- MIT Climate Primer. <https://climate.mit.edu/primer>
 - SDG Academy: Climate Change: The Science and Global Impact. <https://sdgacademy.org/course/climate-change-the-science-and-global-impact/>

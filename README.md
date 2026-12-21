@@ -23,9 +23,9 @@ emissions, instrumental, reconstructed, and paleo ice-core temperature
 records, sea levels, hurricanes, and Arctic/Antarctic sea-ice.
 
 The choice of data was originally based on [Professor Stefan
-Rahmstorf’s](http://www.pik-potsdam.de/~stefan/) presentation on [The 5
+Rahmstorf’s](https://www.pik-potsdam.de/~stefan/) presentation on [The 5
 Most Important Data Sets of Climate
-Science](http://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I
+Science](https://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I
 came across this on a post on the [Open Mind
 blog](https://tamino.wordpress.com/2018/11/01/the-5-most-important-data-sets-of-climate-science/).
 I wrote my own
@@ -76,8 +76,6 @@ globaldaily <- get_dailytempcop()
 plot_dailytemp(globaldaily)
 ```
 
-<img src="man/figures/README-dailytemp-1.png" alt="" width="60%" />
-
 Retrieve NOAA/ESRL Mauna Loa CO<sub>2</sub> Observatory concentration
 data and plot:
 
@@ -94,6 +92,8 @@ Retrieve 2081-2100 temperature projections and map:
 proj <- get_cmip6()
 plot_cmip6(proj)
 ```
+
+<img src="man/figures/README-cmip6-1.png" alt="" width="62%" />
 
 Retrieve 2081-2100 precipation anomaly and map:
 
@@ -275,9 +275,8 @@ climate_grid()
   (sat)](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/) and
   [Commonwealth Scientific and Industrial Research Organisation (tide
   gauges)](https://doi.org/10.1007/s10712-011-9119-1)
-- Sea Ice Index: [National Snow & Ice Data
-  Center](https://nsidc.org/home). Data Archive:
-  <https://nsidc.org/data/explore-data>
+- Sea Ice Index: [National Snow & Ice Data Center](https://nsidc.org).
+  Data Archive: <https://nsidc.org/data/explore-data>
 - Vostok carbon dioxide and temperature data:
   <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009>
   <https://data.ess-dive.lbl.gov/datasets/doi:10.3334/CDIAC/ATG.009>
@@ -316,7 +315,6 @@ climate_grid()
   making it easily available to the community.
 - Here are some online resources I have found very helpful to learn more
   about climate science:
-- MIT edX Global Warming Science.
-  <https://www.edx.org/learn/global-warming/massachusetts-institute-of-technology-global-warming-science>
+- MIT Climate Primer. <https://climate.mit.edu/primer>
 - SDG Academy: Climate Change: The Science and Global Impact.
   <https://sdgacademy.org/course/climate-change-the-science-and-global-impact/>
