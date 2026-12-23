@@ -90,7 +90,7 @@ hockeystick_cache_details(files = hockeystick_cache_list()[1])
 #> 
 #>   file: /cmip6_bioc1_MPI-ESM1-2-HR_ssp585_2081-2100.rds
 #>   size: 105.8 kB
-#>   date: 2026-12-21 19:51:57.551179
+#>   date: 2026-12-23 04:00:09.591132
 #> 
 hockeystick_cache_details(files = hockeystick_cache_list()[2])
 #> <hockeystick cached files>
@@ -108,7 +108,7 @@ hockeystick_cache_details()
 #> 
 #>   file: /cmip6_bioc1_MPI-ESM1-2-HR_ssp585_2081-2100.rds
 #>   size: 105.8 kB
-#>   date: 2026-12-21 19:51:57.551179
+#>   date: 2026-12-23 04:00:09.591132
 #> 
 
 # Delete cached files by name
@@ -116,7 +116,6 @@ hockeystick_cache_delete(files = hockeystick_cache_list()[1])
 
 # Update all hockeystick data and place in cache
 hockeystick_update_all()
-#> Retrieving remote data requires connectivity to source.
 #> Retrieving remote data requires connectivity to source.
 
 # Delete all cached data

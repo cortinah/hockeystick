@@ -82,7 +82,7 @@ hockeystick_cache_details()
 #> 
 #>   file: /cmip6_bioc1_MPI-ESM1-2-HR_ssp585_2081-2100.rds
 #>   size: 105.8 kB
-#>   date: 2026-12-21 19:51:57.551179
+#>   date: 2026-12-23 04:00:09.591132
 #> 
 #
 # Plot output using package's built-in ggplot2 settings

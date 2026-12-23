@@ -157,6 +157,8 @@ CRAN release: 2026-08-28
 
 ## hockeystick 1.1.0
 
+CRAN release: 2026-12-21
+
 - Add plot_hockeystick() to splice the PAGES2k temperatures with NASA
   GISS
 - Add plot_dailyanom() to plot daily temperatures as anomaly versus the

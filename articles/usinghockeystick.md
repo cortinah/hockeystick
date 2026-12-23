@@ -103,6 +103,8 @@ gmsl <- get_sealevel()
 plot_sealevel(gmsl)
 ```
 
+![](usinghockeystick_files/figure-html/sealevel-1.svg)
+
 ### Retrieve July annual Arctic Sea Ice Index and plot:
 
 ``` r

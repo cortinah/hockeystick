@@ -37,5 +37,5 @@ Hernando Cortina, <hch@alum.mit.edu>
 # Draw grid
 
 grid <- climate_grid() # }
-#> Retrieving remote data requires connectivity to source.
+
 ```

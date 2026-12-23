@@ -8,8 +8,10 @@ through 2100, atmospheric CO₂ and CH₄, carbon emissions, instrumental,
 reconstructed, and paleo ice-core temperature records, sea levels,
 hurricanes, and Arctic/Antarctic sea-ice.
 
-The choice of data was originally based on Professor Stefan Rahmstorf’s
-presentation on The 5 Most Important Data Sets of Climate Science. I
+The choice of data was originally based on [Professor Stefan
+Rahmstorf’s](https://www.pik-potsdam.de/~stefan/) presentation on [The 5
+Most Important Data Sets of Climate
+Science](https://www.pik-potsdam.de/~stefan/5datasets_rahmstorf.pdf). I
 came across this on a post on the [Open Mind
 blog](https://tamino.wordpress.com/2018/11/01/the-5-most-important-data-sets-of-climate-science/).
 I wrote my own
@@ -165,6 +167,8 @@ gmsl <- get_sealevel()
 plot_sealevel(gmsl)
 ```
 
+![](reference/figures/README-sl-1.png)
+
 Retrieve July annual Arctic Sea Ice Index and plot:
 
 ``` r
@@ -268,6 +272,8 @@ Users may also cache data by default by adding
 
 climate_grid()
 ```
+
+![](reference/figures/README-grid-1.png)
 
 ## Acknowledgments
 
